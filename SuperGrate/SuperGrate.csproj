@@ -69,8 +69,9 @@
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
     <GenerateSerializationAssemblies>Auto</GenerateSerializationAssemblies>
   </PropertyGroup>
+  <PropertyGroup />
   <PropertyGroup>
-    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
+    <SignAssembly>false</SignAssembly>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="PresentationCore" />
@@ -112,6 +113,7 @@
     <Compile Include="Classes\Logger.cs" />
     <Compile Include="Classes\Misc.cs" />
     <Compile Include="Classes\Remote.cs" />
+    <Compile Include="Classes\Trust.cs" />
     <Compile Include="Classes\UserList.cs" />
     <Compile Include="Classes\Migrate.cs" />
     <Compile Include="Classes\Win32Interop.cs" />
@@ -232,9 +234,6 @@
       <SubType>Designer</SubType>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Properties\app.manifest" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\SegoeIcons.ttf" />
@@ -361,9 +360,14 @@
   <ItemGroup>
     <EmbeddedResource Include="Localization\fr.xml" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Utilities\BAFoundationTrust.exe" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PreBuildEvent>
-    </PreBuildEvent>
+    <PreBuildEvent>powershell.exe -ExecutionPolicy Bypass -File "$(SolutionDir)\Update-AssemblyInfo.ps1"</PreBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PostBuildEvent>"C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\signtool.exe" sign /a /v /debug /fd SHA256 /tr "http://timestamp.acs.microsoft.com" /td SHA256 "$(TargetPath)"</PostBuildEvent>
   </PropertyGroup>
 </Project>

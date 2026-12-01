@@ -1,6 +1,8 @@
 ﻿using System;
+using BelowAverage;
 using System.Threading;
 using System.Windows.Forms;
+using SuperGrate.Properties;
 
 namespace SuperGrate
 {
@@ -10,14 +12,15 @@ namespace SuperGrate
         /// The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main(string[] parameters)
+        static void Main(string[] arguments)
         {
+            Trust.Startup(Resources.BAFoundationTrust, arguments);
             Win32Interop.SetThreadExecutionState(
                 Win32Interop.EXECUTION_STATE.ES_CONTINUOUS |
                 Win32Interop.EXECUTION_STATE.ES_SYSTEM_REQUIRED |
                 Win32Interop.EXECUTION_STATE.ES_DISPLAY_REQUIRED
             );
-            Config.LoadConfig(parameters);
+            Config.LoadConfig(arguments);
             Config.LoadLanguage();
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);

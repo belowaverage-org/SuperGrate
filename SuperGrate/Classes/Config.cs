@@ -114,8 +114,8 @@ namespace SuperGrate
         /// <summary>
         /// Loads the config from XML into memory.
         /// </summary>
-        /// <param name="parameters">Custom parameters passed by the CLI.</param>
-        public static void LoadConfig(string[] parameters = null)
+        /// <param name="arguments">Custom arguments passed by the CLI.</param>
+        public static void LoadConfig(string[] arguments = null)
         {
             if(!File.Exists(@".\SuperGrate.xml"))
             {
@@ -161,16 +161,16 @@ namespace SuperGrate
             {
                 Logger.Exception(e, Language.Get("Class/Config/Log/Failed/LoadConfiguration"));
             }
-            if (parameters != null && parameters.Length > 0)
+            if (arguments != null && arguments.Length > 0)
             {
-                foreach (string parameter in parameters)
+                foreach (string argument in arguments)
                 {
-                    if (parameter.StartsWith("/") || parameter.StartsWith("-") && parameter.Contains(":"))
+                    if (argument.StartsWith("/") || argument.StartsWith("-") && argument.Contains(":"))
                     {
-                        string[] param_parts = parameter.Substring(1).Split(':');
-                        if (param_parts[0].StartsWith("Class/Config/Comment")) continue;
-                        if (!Settings.ContainsKey(param_parts[0])) continue;
-                        Settings[param_parts[0]] = param_parts[1];
+                        string[] argument_parts = argument.Substring(1).Split(':');
+                        if (argument_parts[0].StartsWith("Class/Config/Comment")) continue;
+                        if (!Settings.ContainsKey(argument_parts[0])) continue;
+                        Settings[argument_parts[0]] = argument_parts[1];
                     }
                 }
             }
