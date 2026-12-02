@@ -7,4 +7,4 @@
 [assembly: AssemblyCopyright("below average © 2026")]
 [assembly: AssemblyTrademark("below average")]
 
-[assembly: AssemblyVersion("2026.12.01.1632")]
+[assembly: AssemblyVersion("2026.12.01.2236")]

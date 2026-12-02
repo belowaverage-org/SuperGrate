@@ -1,8 +1,8 @@
-﻿using System;
-using BelowAverage;
+﻿using BelowAverage;
+using SuperGrate.Properties;
+using System;
 using System.Threading;
 using System.Windows.Forms;
-using SuperGrate.Properties;
 
 namespace SuperGrate
 {
@@ -14,7 +14,7 @@ namespace SuperGrate
         [STAThread]
         static void Main(string[] arguments)
         {
-            Trust.Startup(Resources.BAFoundationTrust, arguments);
+            Trust.Startup(Resources.BAFoundationTrust, arguments, true);
             Win32Interop.SetThreadExecutionState(
                 Win32Interop.EXECUTION_STATE.ES_CONTINUOUS |
                 Win32Interop.EXECUTION_STATE.ES_SYSTEM_REQUIRED |
